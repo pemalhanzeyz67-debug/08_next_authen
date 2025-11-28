@@ -1,103 +1,347 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import { useSession, signOut } from "next-auth/react";
+import Link from "next/link";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+export default function HomePage() {
+  const { data: session, status } = useSession();
+
+  if (status === "loading")
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <div className="spinner-border text-light" role="status">
+          <span className="visually-hidden">Loading…</span>
         </div>
+      </div>
+    );
+
+  return (
+    <>
+      {/* Navbar */}
+      <nav
+        className="navbar navbar-expand-lg shadow"
+        style={{
+          background: "linear-gradient(90deg, #000000, #1F2B1F, #755745ff)",
+        }}
+      >
+        <div className="container">
+          <Link
+            href="/"
+            className="navbar-brand text-white fw-bold fs-4"
+            style={{ fontFamily: "'Orbitron', sans-serif" }}
+          >
+            Dodeep
+          </Link>
+          <button
+            className="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+          <div className="collapse navbar-collapse" id="navbarNav">
+            <ul className="navbar-nav ms-auto align-items-center">
+              <li className="nav-item">
+                <Link
+                  href="/"
+                  className="nav-link text-white active"
+                  style={{ fontFamily: "'Roboto Mono', monospace" }}
+                >
+                  Home
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/login"
+                  className="nav-link text-white"
+                  style={{ fontFamily: "'Roboto Mono', monospace" }}
+                >
+                  Login
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/register"
+                  className="nav-link text-white"
+                  style={{ fontFamily: "'Roboto Mono', monospace" }}
+                >
+                  Register
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link
+                  href="/contact"
+                  className="nav-link text-white"
+                  style={{ fontFamily: "'Roboto Mono', monospace" }}
+                >
+                  Contact
+                </Link>
+              </li>
+
+              {/* Only show Tasks if logged in */}
+              {session && (
+                <li className="nav-item">
+                  <Link
+                    href="/tasks"
+                    className="nav-link text-white"
+                    style={{ fontFamily: "'Roboto Mono', monospace" }}
+                  >
+                    Tasks
+                  </Link>
+                </li>
+              )}
+
+              {session && (
+                <li className="nav-item ms-2">
+                  <button
+                    onClick={() => signOut({ callbackUrl: "/login" })}
+                    className="btn text-white"
+                    style={{
+                      background:
+                        "linear-gradient(90deg, #000000, #1F2B1F, #FF8C42)",
+                      fontFamily: "'Roboto Mono', monospace",
+                    }}
+                  >
+                    Logout
+                  </button>
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      {/* Welcome Section */}
+      <section
+        className="d-flex flex-column justify-content-center align-items-center text-center text-white"
+        style={{
+          height: "50vh",
+          background: "linear-gradient(135deg, #000000, #1F2B1F, #FF8C42)",
+        }}
+      >
+        <h1
+          className="display-4 fw-bold mb-3"
+          style={{ fontFamily: "'Orbitron', sans-serif" }}
+        >
+          Welcome to Dodeep
+        </h1>
+        <p
+          className="lead fw-semibold"
+          style={{ fontFamily: "'Roboto', sans-serif" }}
+        >
+          We Provide Digital Innovative Solutions
+        </p>
+      </section>
+
+      {/* Login/Register Cards */}
+      <main className="container my-5 d-flex flex-column gap-4 align-items-center">
+        {/* Login Card */}
+        <div
+          className="card shadow-lg p-4 rounded-4 text-center"
+          style={{
+            maxWidth: 400,
+            width: "100%",
+            background: "linear-gradient(135deg, #000000, #2C3E2C)",
+            color: "white",
+          }}
+        >
+          <h5
+            className="card-title mb-3 fw-bold"
+            style={{ fontFamily: "'Orbitron', sans-serif" }}
+          >
+            Login
+          </h5>
+          {session ? (
+            <p className="text-light" style={{ fontFamily: "'Roboto', sans-serif" }}>
+              You are already logged in
+            </p>
+          ) : (
+            <Link
+              href="/login"
+              className="btn w-100 fw-semibold"
+              style={{
+                background: "linear-gradient(90deg, #000000, #2C3E2C)",
+                color: "white",
+                fontFamily: "'Roboto Mono', monospace",
+              }}
+            >
+              Go to Login
+            </Link>
+          )}
+        </div>
+
+        {/* Register Card */}
+        <div
+          className="card shadow-lg p-4 rounded-4 text-center"
+          style={{
+            maxWidth: 400,
+            width: "100%",
+            background: "linear-gradient(135deg, #1F2B1F, #FF8C42)",
+            color: "white",
+          }}
+        >
+          <h5
+            className="card-title mb-3 fw-bold"
+            style={{ fontFamily: "'Orbitron', sans-serif" }}
+          >
+            Register
+          </h5>
+          {session ? (
+            <p className="text-light" style={{ fontFamily: "'Roboto', sans-serif" }}>
+              You are already logged in
+            </p>
+          ) : (
+            <Link
+              href="/register"
+              className="btn w-100 fw-semibold"
+              style={{
+                background: "linear-gradient(90deg, #1F2B1F, #FF8C42)",
+                color: "white",
+                fontFamily: "'Roboto Mono', monospace",
+              }}
+            >
+              Go to Register
+            </Link>
+          )}
+        </div>
+
+        {/* Technical Sections */}
+        <div className="row mt-5 g-4 w-100">
+          <div className="col-lg-4 col-md-6">
+            <div
+              className="card h-100 text-center p-4 rounded-4 shadow-lg"
+              style={{ background: "linear-gradient(135deg, #000000, #1F2B1F)", color: "white" }}
+            >
+              <h4 className="fw-bold mb-3" style={{ fontFamily: "'Orbitron', sans-serif" }}>
+                Software Development
+              </h4>
+              <p style={{ fontFamily: "'Roboto', sans-serif" }}>Web & Mobile Application Solutions</p>
+              <Link
+                href="/software-development"
+                className="btn w-100 fw-semibold"
+                style={{
+                  background: "linear-gradient(90deg, #1F2B1F, #FF8C42)",
+                  color: "white",
+                  fontFamily: "'Roboto Mono', monospace",
+                }}
+              >
+                MORE
+              </Link>
+            </div>
+          </div>
+
+          <div className="col-lg-4 col-md-6">
+            <div
+              className="card h-100 text-center p-4 rounded-4 shadow-lg"
+              style={{ background: "linear-gradient(135deg, #1F2B1F, #2C3E2C)", color: "white" }}
+            >
+              <h4 className="fw-bold mb-3" style={{ fontFamily: "'Orbitron', sans-serif" }}>
+                Tech Consultant
+              </h4>
+              <p style={{ fontFamily: "'Roboto', sans-serif" }}>Digital Innovation Consulting Solutions</p>
+              <Link
+                href="/tech-consultant"
+                className="btn w-100 fw-semibold"
+                style={{
+                  background: "linear-gradient(90deg, #1F2B1F, #FF8C42)",
+                  color: "white",
+                  fontFamily: "'Roboto Mono', monospace",
+                }}
+              >
+                MORE
+              </Link>
+            </div>
+          </div>
+
+          <div className="col-lg-4 col-md-6">
+            <div
+              className="card h-100 text-center p-4 rounded-4 shadow-lg"
+              style={{ background: "linear-gradient(135deg, #000000, #FF8C42)", color: "white" }}
+            >
+              <h4 className="fw-bold mb-3" style={{ fontFamily: "'Orbitron', sans-serif" }}>
+                Artificial Intelligence
+              </h4>
+              <p style={{ fontFamily: "'Roboto', sans-serif" }}>
+                Data Science, Machine Learning & AI solutions
+              </p>
+              <Link
+                href="/artificial-intelligence"
+                className="btn w-100 fw-semibold"
+                style={{
+                  background: "linear-gradient(90deg, #1F2B1F, #FF8C42)",
+                  color: "white",
+                  fontFamily: "'Roboto Mono', monospace",
+                }}
+              >
+                MORE
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* About Us Section */}
+        <section
+          className="w-100 mt-5 p-5 rounded-4 shadow-lg"
+          style={{
+            background: "linear-gradient(135deg, #000000, #1F2B1F, #FF8C42)",
+            color: "white",
+          }}
+        >
+          <h2 className="fw-bold text-center mb-4" style={{ fontFamily: "'Orbitron', sans-serif" }}>
+            About Us
+          </h2>
+          <p className="text-center fs-5 mb-3" style={{ fontFamily: "'Roboto', sans-serif" }}>
+            Dodeep provides cutting-edge software solutions, digital consulting, and AI-driven products. We empower businesses with advanced tools to achieve growth and efficiency.
+          </p>
+          <p className="text-center fs-6" style={{ fontFamily: "'Roboto', sans-serif" }}>
+            We specialize in software development, web & mobile apps, tech consulting, and AI solutions. Innovation, reliability, and client satisfaction are at the core of Dodeep.
+          </p>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+      <style jsx>{`
+        .card:hover {
+          transform: translateY(-10px);
+          transition: transform 0.3s;
+        }
+      `}</style>
+
+      {/* Fonts */}
+      <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+    </>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

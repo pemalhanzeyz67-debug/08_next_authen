@@ -1,26 +1,29 @@
-@import "tailwindcss";
+@import "bootstrap/dist/css/bootstrap.min.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Optional global styling */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+}
+
+/* Navbar orange style for all pages */
+.navbar-orange {
+  background-color: #ff7e00 !important; /* vibrant orange shade */
+}
+
+.navbar-orange .nav-link {
+  color: #fff !important; /* ensures nav text is white */
+}
+
+.navbar-orange .nav-link.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.navbar-orange .navbar-brand {
+  color: #fff !important;
+}
+
+.navbar-orange .btn-danger {
+  color: #fff;
 }
